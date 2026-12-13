@@ -1,0 +1,33 @@
+name: Posting ke Instagram (setelah disetujui)
+
+on:
+  workflow_dispatch:
+    inputs:
+      draft_id:
+        description: "ID draf dari email (kosongkan untuk draf terbaru)"
+        required: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Posting
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          DRAFT_ID: ${{ github.event.inputs.draft_id }}
+        run: python publish.py
+      - name: Tandai sudah diposting
+        run: |
+          git config user.name "draft-bot"
+          git config user.email "draft-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Tandai terposting" || true
+          git push || true

@@ -1,0 +1,36 @@
+name: Buat draf harian
+
+on:
+  schedule:
+    - cron: "0 1 * * *"   # 01:00 UTC = 08:00 WIB. Ubah sesuai selera.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Buat konten
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python generate.py
+      - name: Simpan draf ke repo
+        run: |
+          git config user.name "draft-bot"
+          git config user.email "draft-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Draf baru" || echo "tidak ada perubahan"
+          git push
+      - name: Kirim email persetujuan
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: python notify.py
