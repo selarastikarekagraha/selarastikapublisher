@@ -1,0 +1,18 @@
+{
+  "handle": "@akunanda",
+  "niche": "ISI: niche akun, misalnya tips usaha kecil untuk UMKM",
+  "audience": "ISI: target audiens, misalnya pemilik UMKM usia 25-40 di Indonesia",
+  "tone": "ISI: gaya bahasa, misalnya santai, ramah, praktis, tanpa jargon",
+  "language": "Indonesia",
+  "pillars": ["Tips praktis", "Kesalahan umum", "Mitos vs fakta", "Studi kasus singkat", "Checklist"],
+  "banned_topics": ["politik", "SARA", "klaim medis", "janji hasil instan"],
+  "model": "claude-sonnet-5-5",
+  "colors": {
+    "background": "#0F172A",
+    "text": "#F8FAFC",
+    "accent": "#F59E0B",
+    "muted": "#94A3B8"
+  },
+  "font_bold": ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
+  "font_regular": ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
+}
