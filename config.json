@@ -1,17 +1,31 @@
 {
-  "handle": "@akunanda",
-  "niche": "ISI: niche akun, misalnya tips usaha kecil untuk UMKM",
-  "audience": "ISI: target audiens, misalnya pemilik UMKM usia 25-40 di Indonesia",
-  "tone": "ISI: gaya bahasa, misalnya santai, ramah, praktis, tanpa jargon",
+  "handle": "@selarastika.arsitek",
+  "niche": "Selarastika Arsitek: jasa desain hingga pembangunan masjid, dengan spesialisasi masjid besar, dan juga melayani bangunan lain. Konten berupa cerita dan renungan tentang keutamaan membangun masjid, baik untuk diri sendiri, untuk orang tersayang seperti ibu dan keluarga, maupun sebagai amal yang bermanfaat dunia akhirat. Selalu akhiri dengan ajakan halus untuk berkonsultasi, tanpa terkesan memaksa atau jualan keras.",
+  "audience": "Muslim dewasa usia 30-60 di Indonesia: pengurus DKM dan yayasan, tokoh masyarakat, pengusaha, dan keluarga yang ingin berwakaf atau membangun masjid untuk diri sendiri maupun orang tersayang",
+  "tone": "Hangat, teduh, menyentuh, dan penuh adab. Bahasa Indonesia sederhana, seperti bercerita. Boleh memakai salam atau ungkapan Islami secukupnya. Tidak menggurui, tidak berlebihan, tidak menghakimi.",
   "language": "Indonesia",
-  "pillars": ["Tips praktis", "Kesalahan umum", "Mitos vs fakta", "Studi kasus singkat", "Checklist"],
-  "banned_topics": ["politik", "SARA", "klaim medis", "janji hasil instan"],
+  "pillars": [
+    "Kisah inspiratif membangun masjid",
+    "Keutamaan membangun masjid",
+    "Amal jariyah untuk ibu dan orang tua",
+    "Pahala yang terus mengalir",
+    "Tips merencanakan pembangunan masjid"
+  ],
+  "banned_topics": [
+    "politik",
+    "SARA",
+    "perdebatan antar mazhab",
+    "hadis lemah, palsu, atau tanpa sumber jelas",
+    "klaim pahala atau jaminan surga yang berlebihan",
+    "fatwa atau hukum fikih",
+    "janji harga atau waktu pembangunan yang pasti"
+  ],
   "model": "claude-sonnet-5-5",
   "colors": {
-    "background": "#0F172A",
+    "background": "#0B3D2E",
     "text": "#F8FAFC",
-    "accent": "#F59E0B",
-    "muted": "#94A3B8"
+    "accent": "#D4AF37",
+    "muted": "#A7C4B5"
   },
   "font_bold": ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
   "font_regular": ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
