@@ -1,13 +1,15 @@
 """Membuat draf konten (gambar + caption) dan menyimpannya di drafts/<id>/.
-Pakai:  python generate.py            -> memakai Claude API
+Pakai:  python generate.py            -> memakai AI sesuai config.json
         python generate.py --sample   -> konten contoh tanpa API (untuk tes tampilan)
 """
 import datetime
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
+import requests
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).parent
@@ -20,11 +22,8 @@ def load_history():
     return json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else []
 
 
-def ask_claude(past):
-    import anthropic
-
-    client = anthropic.Anthropic()
-    prompt = f"""Kamu content strategist Instagram. Buat SATU postingan gambar baru.
+def build_prompt(past):
+    return f"""Kamu content strategist Instagram. Buat SATU postingan gambar baru.
 
 Niche: {CFG['niche']}
 Target audiens: {CFG['audience']}
@@ -40,15 +39,47 @@ Balas HANYA dengan JSON valid, tanpa teks lain, dengan kunci:
 - "points": array 3 poin singkat, masing-masing maksimal 70 karakter
 - "caption": caption lengkap 600-1000 karakter, hook di kalimat pertama, isi bernilai, ajakan interaksi di akhir
 - "hashtags": array 8-12 hashtag relevan (dengan tanda #)
-Pastikan semua isi akurat dan tidak melebih-lebihkan."""
+Pastikan semua isi akurat dan tidak melebih-lebihkan. Jika menyebut dalil, hanya yang kamu yakin sahih, dan sebutkan sumbernya."""
+
+
+def parse_json(text):
+    match = re.search(r"\{.*\}", text, re.S)
+    return json.loads(match.group(0))
+
+
+def ask_gemini(prompt):
+    model = CFG["model"]
+    r = requests.post(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+        json={
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json"},
+        },
+        timeout=120,
+    )
+    if not r.ok:
+        sys.exit(f"Gemini error {r.status_code}: {r.text}")
+    return parse_json(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+
+
+def ask_claude(prompt):
+    import anthropic
+
+    client = anthropic.Anthropic()
     msg = client.messages.create(
         model=CFG["model"],
         max_tokens=1500,
         messages=[{"role": "user", "content": prompt}],
     )
-    text = "".join(b.text for b in msg.content if b.type == "text")
-    match = re.search(r"\{.*\}", text, re.S)
-    return json.loads(match.group(0))
+    return parse_json("".join(b.text for b in msg.content if b.type == "text"))
+
+
+def ask_ai(past):
+    prompt = build_prompt(past)
+    if CFG.get("provider", "claude") == "gemini":
+        return ask_gemini(prompt)
+    return ask_claude(prompt)
 
 
 SAMPLE = {
@@ -97,7 +128,6 @@ def render(content, out_path):
     d.rectangle([0, 0, W, 16], fill=c["accent"])
     d.text((pad, 90), content["pillar"].upper(), font=font("bold", 34), fill=c["accent"])
 
-    # judul: perkecil otomatis sampai muat maksimal 4 baris
     size = 88
     while size > 44:
         f = font("bold", size)
@@ -133,7 +163,7 @@ def render(content, out_path):
 def main():
     sample = "--sample" in sys.argv
     history = load_history()
-    content = SAMPLE if sample else ask_claude(history)
+    content = SAMPLE if sample else ask_ai(history)
 
     draft_id = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S")
     folder = ROOT / "drafts" / draft_id
