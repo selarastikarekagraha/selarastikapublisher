@@ -20,7 +20,8 @@
     "fatwa atau hukum fikih",
     "janji harga atau waktu pembangunan yang pasti"
   ],
-  "model": "claude-sonnet-5-5",
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
   "colors": {
     "background": "#0B3D2E",
     "text": "#F8FAFC",
