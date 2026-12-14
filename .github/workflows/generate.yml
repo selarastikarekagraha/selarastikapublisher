@@ -2,7 +2,7 @@ name: Buat draf harian
 
 on:
   schedule:
-    - cron: "0 1 * * *"   # 01:00 UTC = 08:00 WIB. Ubah sesuai selera.
+    - cron: "0 1 * * 1,3,5"   # 01:00 UTC = 08:00 WIB. Ubah sesuai selera.
   workflow_dispatch:
 
 permissions:
