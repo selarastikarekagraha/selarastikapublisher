@@ -19,7 +19,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Buat konten
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python generate.py
       - name: Simpan draf ke repo
         run: |
